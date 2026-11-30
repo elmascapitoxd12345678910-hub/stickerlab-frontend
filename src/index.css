@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="azul"] {
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-light: #eff6ff;
+  --color-primary-border: #bfdbfe;
+  --color-primary-shadow: rgba(37, 99, 235, 0.25);
+}
+
+[data-theme="violeta"] {
+  --color-primary: #7c3aed;
+  --color-primary-hover: #6d28d9;
+  --color-primary-light: #f5f3ff;
+  --color-primary-border: #ddd6fe;
+  --color-primary-shadow: rgba(124, 58, 237, 0.25);
+}
+
+[data-theme="esmeralda"] {
+  --color-primary: #059669;
+  --color-primary-hover: #047857;
+  --color-primary-light: #ecfdf5;
+  --color-primary-border: #a7f3d0;
+  --color-primary-shadow: rgba(5, 150, 105, 0.25);
+}
+
+[data-theme="rojo"] {
+  --color-primary: #e11d48;
+  --color-primary-hover: #be123c;
+  --color-primary-light: #fff1f2;
+  --color-primary-border: #fecdd3;
+  --color-primary-shadow: rgba(225, 29, 72, 0.25);
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+}
+
+/* Custom smooth transitions & scrollbar */
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Clases de tema dinámicas basadas en variables CSS */
+.theme-btn-primary {
+  background-color: var(--color-primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px var(--color-primary-shadow);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-btn-primary:hover {
+  background-color: var(--color-primary-hover) !important;
+}
+
+.theme-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.theme-text-primary {
+  color: var(--color-primary) !important;
+}
+
+.theme-bg-primary {
+  background-color: var(--color-primary) !important;
+}
+
+.theme-bg-light {
+  background-color: var(--color-primary-light) !important;
+}
+
+.theme-border-primary {
+  border-color: var(--color-primary) !important;
+}
+
+.theme-border-light {
+  border-color: var(--color-primary-border) !important;
+}
+
+.theme-focus-ring:focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px var(--color-primary-shadow) !important;
+}
